@@ -1,0 +1,137 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Inter:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+/* =================================
+   TeamFlow — Official Design Tokens
+   Dashboard Version 2
+================================= */
+
+:root {
+  /* Backgrounds */
+  --canvas: #F7F5F0;
+  --sheet: #FBFAF7;
+  --surface: #FFFFFF;
+
+  /* Borders */
+  --line: #E4E0D6;
+  --line-soft: #EEE9DC;
+  --input-border: #8C877B;
+
+  /* Text */
+  --ink: #1B1A17;
+  --muted: #5E5B53;
+
+  /* UI surfaces */
+  --track: #EDEAE2;
+  --column: #F1EEE6;
+
+  /* Brand */
+  --primary: #2B4BD6;
+  --primary-hover: #2441BD;
+  --coral: #E07A5F;
+  --cta-ring: #F3C9B8;
+
+  /* Status colours */
+  --done: #3E9B6B;
+  --done-bg: #D5F0DF;
+  --done-text: #14653D;
+
+  --progress: #2B4BD6;
+  --progress-bg: #DCE4FB;
+  --progress-text: #1E3A9E;
+
+  --review: #E0A93B;
+  --review-bg: #FCEBC0;
+  --review-text: #7A5200;
+
+  --todo: #D8D3C6;
+  --todo-bg: #ECE9E0;
+  --todo-text: #4A473F;
+
+  /* Typography */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  /* Layout */
+  --header-height: 73px;
+  --page-gutter: 48px;
+  --card-radius: 16px;
+  --sheet-radius: 24px;
+}
+
+/* =================================
+   Global Reset
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =================================
+   Typography
+================================= */
+
+h1,
+h2,
+h3,
+.display-text {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: normal;
+}
+
+p {
+  line-height: normal;
+}
+
+/* =================================
+   Responsive Layout Tokens
+================================= */
+
+@media (max-width: 1023px) {
+  :root {
+    --page-gutter: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --page-gutter: 16px;
+  }
+}

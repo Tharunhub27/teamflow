@@ -1,0 +1,474 @@
+/* =========================================
+   TeamFlow — Dashboard V2
+   Desktop styling
+========================================= */
+
+.dashboard-page {
+  width: 100%;
+  max-width: 1440px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  background: var(--sheet);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--sheet-radius);
+}
+
+/* Shared typography */
+
+.dashboard-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  line-height: 1.4;
+}
+
+.dashboard-page h1,
+.dashboard-page h2,
+.dashboard-page h3 {
+  margin-top: 0;
+  color: var(--ink);
+}
+
+/* Greeting */
+
+.dashboard-greeting {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.dashboard-greeting h1 {
+  margin-bottom: 8px;
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.dashboard-greeting p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.dashboard-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+  padding: 10px 14px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+/* Statistics */
+
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dashboard-stat-card {
+  min-width: 0;
+  min-height: 142px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+}
+
+.dashboard-stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.dashboard-stat-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--primary);
+  background: var(--progress-bg);
+  border-radius: 10px;
+}
+
+.dashboard-stat-value {
+  display: block;
+  margin-top: 12px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.dashboard-stat-note {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* Main content columns */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+  align-items: stretch;
+  gap: 16px;
+}
+
+.dashboard-primary-column,
+.dashboard-secondary-column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Cards */
+
+.dashboard-card {
+  min-width: 0;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+}
+
+.dashboard-card-heading {
+  min-height: 42px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dashboard-card-heading .dashboard-eyebrow {
+  margin-bottom: 5px;
+}
+
+.dashboard-card-heading h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.dashboard-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  transition: color 160ms ease;
+}
+
+.dashboard-text-link:hover {
+  color: var(--primary-hover);
+}
+
+.dashboard-heading-icon {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+/* Empty states */
+
+.dashboard-empty {
+  min-height: 170px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.dashboard-empty-icon {
+  width: 42px;
+  height: 42px;
+  margin-bottom: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--primary);
+  background: var(--progress-bg);
+  border-radius: 13px;
+}
+
+.dashboard-empty h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dashboard-empty p {
+  max-width: 340px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+/* Project legend */
+
+.project-legend {
+  padding-top: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.project-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.legend-dot,
+.status-dot {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.legend-blue {
+  background: var(--progress);
+}
+
+.legend-coral {
+  background: var(--coral);
+}
+
+.legend-green {
+  background: var(--done);
+}
+
+/* Task status overview */
+
+.task-status-content {
+  min-height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 22px;
+}
+
+.task-status-donut {
+  width: 142px;
+  height: 142px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(var(--track) 0deg 360deg);
+}
+
+.task-status-donut-inner {
+  width: 102px;
+  height: 102px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border-radius: 50%;
+}
+
+.task-status-donut-inner strong {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.task-status-donut-inner span {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.task-status-legend {
+  min-width: 130px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.task-status-row,
+.task-status-label {
+  display: flex;
+  align-items: center;
+}
+
+.task-status-row {
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ink);
+  font-size: 11px;
+}
+
+.task-status-label {
+  gap: 8px;
+  color: var(--muted);
+}
+
+.status-dot.progress {
+  background: var(--progress);
+}
+
+.status-dot.done {
+  background: var(--done);
+}
+
+.status-dot.review {
+  background: var(--review);
+}
+
+.status-dot.todo {
+  background: var(--todo);
+}
+
+.task-status-row strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dashboard-data-note {
+  margin: 10px 0 0;
+  padding-top: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--line-soft);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* Recent activity */
+
+.dashboard-secondary-column .dashboard-card:last-child .dashboard-empty {
+  min-height: 150px;
+}
+
+/* Motivational CTA */
+
+.dashboard-cta {
+  position: relative;
+  min-height: 190px;
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  overflow: hidden;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+}
+
+.dashboard-cta-decoration {
+  width: 150px;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-shrink: 0;
+  color: var(--coral);
+  background: var(--cta-ring);
+  border-radius: 22px;
+}
+
+.dashboard-cta-decoration span:first-child {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: var(--coral);
+  border-radius: 15px;
+}
+
+.dashboard-cta-decoration span:last-child {
+  color: var(--coral);
+}
+
+.dashboard-cta-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.dashboard-cta-content .dashboard-eyebrow {
+  margin-bottom: 9px;
+}
+
+.dashboard-cta h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.dashboard-cta p {
+  max-width: 560px;
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.dashboard-cta-button {
+  min-height: 44px;
+  padding: 0 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: white;
+  background: var(--primary);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 160ms ease;
+}
+
+.dashboard-cta-button:hover {
+  background: var(--primary-hover);
+}
