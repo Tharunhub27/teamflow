@@ -1,53 +1,37 @@
 
+import { useEffect, useState } from "react";
 import {
   Activity,
   ArrowUpRight,
   CalendarDays,
-
   CheckSquare,
   CircleDashed,
   Clock3,
   FolderKanban,
   Plus,
   Sparkles,
-
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import api from "../services/api";
 import "./Dashboard.css";
 
-const stats = [
-  {
-    label: "Open tasks",
-    value: "—",
-    note: "Awaiting task data",
-    icon: CheckSquare,
-  },
-  {
-    label: "Due this week",
-    value: "—",
-    note: "Awaiting task data",
-    icon: CalendarDays,
-  },
-  {
-    label: "Overdue",
-    value: "—",
-    note: "Awaiting task data",
-    icon: Clock3,
-  },
-  {
-    label: "Active projects",
-    value: "—",
-    note: "Awaiting project data",
-    icon: FolderKanban,
-  },
-];
+interface Project {
+  id: number;
+  name: string;
+  description: string | null;
+  team_id: number;
+  created_at: string;
+}
 
-const taskStatuses = [
-  { label: "In Progress", color: "progress" },
-  { label: "Done", color: "done" },
-  { label: "In Review", color: "review" },
-  { label: "To Do", color: "todo" },
-];
+interface Task {
+  id: number;
+  title: string;
+  description: string | null;
+  status: "todo" | "in_progress" | "completed";
+  project_id: number;
+  assigned_to: number | null;
+  created_at: string;
+}
 
 function EmptyState({
   icon: Icon,
@@ -70,6 +54,31 @@ function EmptyState({
 }
 
 function Dashboard() {
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    async function loadDashboard() {
+      try {
+        const [projectResponse, taskResponse] = await Promise.all([
+          api.get("/projects"),
+          api.get("/tasks"),
+        ]);
+
+        setProjects(projectResponse.data);
+        setTasks(taskResponse.data);
+      } catch {
+        setError("Unable to load dashboard data. Please refresh.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadDashboard();
+  }, []);
+
   const today = new Intl.DateTimeFormat("en-IN", {
     weekday: "long",
     day: "numeric",
@@ -77,9 +86,61 @@ function Dashboard() {
     year: "numeric",
   }).format(new Date());
 
+  const openTasks = tasks.filter(
+    (task) => task.status !== "completed"
+  ).length;
+
+  const inProgress = tasks.filter(
+    (task) => task.status === "in_progress"
+  ).length;
+
+  const completed = tasks.filter(
+    (task) => task.status === "completed"
+  ).length;
+
+  const todo = tasks.filter(
+    (task) => task.status === "todo"
+  ).length;
+
+  const stats = [
+    {
+      label: "Open tasks",
+      value: loading ? "—" : String(openTasks),
+      note: "Tasks yet to be completed",
+      icon: CheckSquare,
+    },
+    {
+      label: "Due this week",
+      value: "—",
+      note: "Due dates not available",
+      icon: CalendarDays,
+    },
+    {
+      label: "Overdue",
+      value: "—",
+      note: "Due dates not available",
+      icon: Clock3,
+    },
+    {
+      label: "Active projects",
+      value: loading ? "—" : String(projects.length),
+      note: "Projects in your workspace",
+      icon: FolderKanban,
+    },
+  ];
+
+  const taskStatuses = [
+    { label: "In Progress", count: inProgress, color: "progress" },
+    { label: "Done", count: completed, color: "done" },
+    { label: "To Do", count: todo, color: "todo" },
+  ];
+
+  function getProjectName(id: number) {
+    return projects.find((project) => project.id === id)?.name || "Project";
+  }
+
   return (
     <div className="dashboard-page">
-      {/* Greeting */}
       <section className="dashboard-greeting">
         <div>
           <span className="dashboard-eyebrow">WORKSPACE OVERVIEW</span>
@@ -93,7 +154,8 @@ function Dashboard() {
         </div>
       </section>
 
-      {/* Statistics */}
+      {error && <div className="dashboard-data-note">{error}</div>}
+
       <section className="dashboard-stats" aria-label="Workspace statistics">
         {stats.map((stat) => {
           const Icon = stat.icon;
@@ -114,10 +176,8 @@ function Dashboard() {
         })}
       </section>
 
-      {/* Main dashboard columns */}
       <div className="dashboard-grid">
         <div className="dashboard-primary-column">
-          {/* Active Projects */}
           <section className="dashboard-card">
             <div className="dashboard-card-heading">
               <div>
@@ -129,11 +189,31 @@ function Dashboard() {
               </Link>
             </div>
 
-            <EmptyState
-              icon={FolderKanban}
-              title="No active projects to show"
-              description="Your active projects and their progress will appear here when project data is connected."
-            />
+            {loading ? (
+              <EmptyState icon={FolderKanban} title="Loading projects..." description="Fetching your workspace projects." />
+            ) : projects.length === 0 ? (
+              <EmptyState icon={FolderKanban} title="No projects yet" description="Create a project to start organizing your work." />
+            ) : (
+              <div className="dashboard-project-list">
+                {projects.slice(0, 4).map((project) => {
+                  const projectTasks = tasks.filter((task) => task.project_id === project.id);
+                  const done = projectTasks.filter((task) => task.status === "completed").length;
+                  const progress = projectTasks.length
+                    ? Math.round((done / projectTasks.length) * 100)
+                    : 0;
+
+                  return (
+                    <div key={project.id} className="dashboard-project-item">
+                      <div>
+                        <strong>{project.name}</strong>
+                        <span>{projectTasks.length} tasks</span>
+                      </div>
+                      <span>{progress}%</span>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
 
             <div className="project-legend">
               <span><i className="legend-dot legend-blue" /> Active</span>
@@ -142,7 +222,6 @@ function Dashboard() {
             </div>
           </section>
 
-          {/* My Tasks */}
           <section className="dashboard-card">
             <div className="dashboard-card-heading">
               <div>
@@ -154,16 +233,27 @@ function Dashboard() {
               </Link>
             </div>
 
-            <EmptyState
-              icon={CheckSquare}
-              title="No tasks assigned yet"
-              description="Tasks assigned to you will appear here."
-            />
+            {loading ? (
+              <EmptyState icon={CheckSquare} title="Loading tasks..." description="Fetching your tasks." />
+            ) : tasks.length === 0 ? (
+              <EmptyState icon={CheckSquare} title="No tasks yet" description="Create a task to see it here." />
+            ) : (
+              <div className="dashboard-project-list">
+                {tasks.slice(0, 5).map((task) => (
+                  <div key={task.id} className="dashboard-project-item">
+                    <div>
+                      <strong>{task.title}</strong>
+                      <span>{getProjectName(task.project_id)}</span>
+                    </div>
+                    <span>{task.status.replace("_", " ")}</span>
+                  </div>
+                ))}
+              </div>
+            )}
           </section>
         </div>
 
         <div className="dashboard-secondary-column">
-          {/* Task Status Overview */}
           <section className="dashboard-card">
             <div className="dashboard-card-heading">
               <div>
@@ -176,10 +266,10 @@ function Dashboard() {
               <div
                 className="task-status-donut"
                 role="img"
-                aria-label="Task status chart. No task data available yet."
+                aria-label={`Task status chart. ${tasks.length} total tasks.`}
               >
                 <div className="task-status-donut-inner">
-                  <strong>—</strong>
+                  <strong>{loading ? "—" : tasks.length}</strong>
                   <span>Total tasks</span>
                 </div>
               </div>
@@ -191,18 +281,17 @@ function Dashboard() {
                       <i className={`status-dot ${status.color}`} />
                       {status.label}
                     </span>
-                    <strong>—</strong>
+                    <strong>{loading ? "—" : status.count}</strong>
                   </div>
                 ))}
               </div>
             </div>
 
             <p className="dashboard-data-note">
-              Status distribution will appear when task data is available.
+              {loading ? "Loading task data..." : "Live task status distribution."}
             </p>
           </section>
 
-          {/* Recent Activity */}
           <section className="dashboard-card">
             <div className="dashboard-card-heading">
               <div>
@@ -212,16 +301,27 @@ function Dashboard() {
               <Activity size={18} className="dashboard-heading-icon" />
             </div>
 
-            <EmptyState
-              icon={Activity}
-              title="Nothing new just yet"
-              description="Workspace updates will appear here as your team works."
-            />
+            {loading ? (
+              <EmptyState icon={Activity} title="Loading activity..." description="Fetching recent tasks." />
+            ) : tasks.length === 0 ? (
+              <EmptyState icon={Activity} title="Nothing new just yet" description="Workspace updates will appear here as your team works." />
+            ) : (
+              <div className="dashboard-project-list">
+                {tasks.slice(0, 4).map((task) => (
+                  <div key={task.id} className="dashboard-project-item">
+                    <div>
+                      <strong>{task.title}</strong>
+                      <span>{getProjectName(task.project_id)}</span>
+                    </div>
+                    <span>{task.status.replace("_", " ")}</span>
+                  </div>
+                ))}
+              </div>
+            )}
           </section>
         </div>
       </div>
 
-      {/* Motivational project card */}
       <section className="dashboard-cta">
         <div className="dashboard-cta-decoration">
           <span><Sparkles size={22} /></span>

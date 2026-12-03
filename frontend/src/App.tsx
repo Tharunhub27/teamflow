@@ -1,31 +1,68 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import AppLayout from './components/layout/AppLayout'
-import Dashboard from './pages/Dashboard'
+import { useEffect, useState, type ReactNode } from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import AppLayout from "./components/layout/AppLayout";
+import Dashboard from "./pages/Dashboard";
+import Projects from "./pages/Projects";
+import Teams from "./pages/Teams";
+import Tasks from "./pages/Tasks";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import api from "./services/api";
 
-function PlaceholderPage({ title }: { title: string }) {
-  return (
-    <div className="p-5 sm:p-8">
-      <h1 className="text-2xl font-bold">{title}</h1>
-      <p className="mt-2 text-sm text-[#8490A5]">
-        We'll build this page in the next development steps.
-      </p>
-    </div>
-  )
+function ProtectedRoute({ children }: { children: ReactNode }) {
+  const [authenticated, setAuthenticated] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const token = localStorage.getItem("access_token");
+
+    if (!token) {
+      setAuthenticated(false);
+      return;
+    }
+
+    api.get("/auth/me")
+      .then(() => setAuthenticated(true))
+      .catch(() => {
+        localStorage.removeItem("access_token");
+        setAuthenticated(false);
+      });
+  }, []);
+
+  if (authenticated === null) {
+    return <div className="auth-page">Checking your session...</div>;
+  }
+
+  if (!authenticated) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return <>{children}</>;
 }
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route element={<AppLayout />}>
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+
+        <Route
+          element={
+            <ProtectedRoute>
+              <AppLayout />
+            </ProtectedRoute>
+          }
+        >
           <Route path="/" element={<Dashboard />} />
-          <Route path="/teams" element={<PlaceholderPage title="Teams" />} />
-          <Route path="/projects" element={<PlaceholderPage title="Projects" />} />
-          <Route path="/tasks" element={<PlaceholderPage title="Tasks" />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/teams" element={<Teams />} />
+          <Route path="/tasks" element={<Tasks />} />
         </Route>
+
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
-  )
+  );
 }
 
-export default App
+export default App;
